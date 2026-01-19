@@ -46,7 +46,7 @@ def inicializar_excel_usuarios():
             writer = csv.writer(f)
             writer.writerow(["Tipo", "Boleta/Usuario", "Contraseña", "Fecha_Registro"])
             writer.writerow(["Admin", "admin", ADMIN_PASSWORD, datetime.now().strftime("%Y-%m-%d %H:%M:%S")])
-    
+
     # Cargar usuarios en memoria
     USERS.clear()
     with open(EXCEL_USERS, 'r', newline='', encoding='utf-8') as f:
@@ -88,7 +88,7 @@ def seed_books():
              "resumen":"(Introduce resumen aquí)","imagen_path":"","copies":2,"disponible":True,"actualizado":True},
             {"id":3,"titulo":"Programación en Python","autor":"Autor D","anio":"2021","genero":"Programación",
              "resumen":"(Introduce resumen aquí)","imagen_path":"","copies":4,"disponible":True,"actualizado":True},
-        ])
+            ])
 
 _next_book_id = 1
 
@@ -170,11 +170,11 @@ def add_report(report):
 
 def enviar_reporte_estudiante(boleta, tipo, descripcion):
     reporte = {
-    "de": "Estudiante",
-    "boleta": boleta,
-    "tipo": tipo,
-    "descripcion": descripcion,
-    "fecha": datetime.now().isoformat(timespec="seconds")}
+            "de": "Estudiante",
+            "boleta": boleta,
+            "tipo": tipo,
+            "descripcion": descripcion,
+            "fecha": datetime.now().isoformat(timespec="seconds")}
     add_report(reporte)
     registrar_log("Estudiante", boleta, "Envió reporte", f"Tipo: {tipo}")
     return True
@@ -427,13 +427,13 @@ def ventana_principal_estudiante():
               command=lambda: render_apartados(content, win)).pack(pady=8, padx=10)
     tk.Button(sidebar, text="Reportes (ver respuesta)", bg=SIDEBAR_BG, width=24, anchor="w", relief="flat",
               command=lambda: render_reportes_alumno(content, win)).pack(pady=8, padx=10)
-    
+
     def cerrar_sesion():
         registrar_log("Estudiante", CURRENT_USER["boleta"], "Cierre de sesión")
         CURRENT_USER["boleta"] = None
         win.destroy()
         ventana_estudiante_menu()
-    
+
     tk.Button(sidebar, text="Cerrar sesión", bg="#EEEEEE", width=24, anchor="w", relief="flat",
               command=cerrar_sesion).pack(side="bottom", pady=18, padx=10)
 
@@ -485,7 +485,7 @@ def render_catalog(container, parent_win):
 def render_buscar(container, parent_win):
     for w in container.winfo_children():
         w.destroy()
-    
+
     tk.Label(container, text="Buscar libros", font=("Helvetica", 22, "bold"), bg="white").pack(pady=12, anchor="nw", padx=18)
     search_frame = tk.Frame(container, bg="white")
     search_frame.pack(padx=18, pady=8, anchor="nw", fill="x")
@@ -497,13 +497,13 @@ def render_buscar(container, parent_win):
     e = tk.Entry(search_inner, width=40, font=("Helvetica", 10))
     e.pack(side="left", fill="x", expand=True, padx=(0, 10))
     btn_buscar = tk.Button(search_inner, text="Buscar", bg=BUTTON_COLOR, fg=BUTTON_FG, 
-                          font=("Helvetica", 10), command=lambda: do_search())
+                           font=("Helvetica", 10), command=lambda: do_search())
     btn_buscar.pack(side="left")
     tk.Frame(container, height=2, bg="#E0E0E0").pack(fill="x", padx=40, pady=15)
     filtros_frame = tk.Frame(container, bg="white")
     filtros_frame.pack(padx=18, pady=8, anchor="nw", fill="x")
     tk.Label(filtros_frame, text=" Filtros de búsqueda:", bg="white", 
-            font=("Helvetica", 11, "bold")).pack(anchor="w", pady=(0, 8))
+             font=("Helvetica", 11, "bold")).pack(anchor="w", pady=(0, 8))
     filtros_border = tk.Frame(filtros_frame, bg="#E0E0E0", relief="solid", borderwidth=2)
     filtros_border.pack(fill="x", padx=2, pady=2)
     filtros_inner = tk.Frame(filtros_border, bg="white", padx=15, pady=12)
@@ -513,15 +513,15 @@ def render_buscar(container, parent_win):
     tk.Label(filtros_inner, text="Categoría:", bg="white").pack(anchor="w", pady=(0, 8))
     radios_frame = tk.Frame(filtros_inner, bg="white")
     radios_frame.pack(anchor="w", fill="x")
-    
+
     for i, cat in enumerate(categorias):
         rb = tk.Radiobutton(radios_frame, text=cat, variable=filtro_seleccionado, 
-                           value=cat, bg="white", font=("Helvetica", 9))
+                            value=cat, bg="white", font=("Helvetica", 9))
         rb.pack(side="left", padx=8, pady=4)
     tk.Frame(container, height=2, bg="#E0E0E0").pack(fill="x", padx=40, pady=15)
     result_frame = tk.Frame(container, bg="white")
     result_frame.pack(fill="both", expand=True, padx=18, pady=8)
-    
+
     def do_search():
         q = e.get().strip().lower()
         filtro = filtro_seleccionado.get()
@@ -529,7 +529,7 @@ def render_buscar(container, parent_win):
             w.destroy()
         if not q:
             tk.Label(result_frame, text="Ingresa un término de búsqueda.", 
-                    bg="white", fg=SUB_GREY).pack(pady=30)
+                     bg="white", fg=SUB_GREY).pack(pady=30)
             return
         matches = []
         for b in BOOKS:
@@ -538,33 +538,33 @@ def render_buscar(container, parent_win):
                     matches.append(b)
         if not matches:
             tk.Label(result_frame, text="No se encontraron libros.", 
-                    bg="white", fg=SUB_GREY).pack(pady=30)
+                     bg="white", fg=SUB_GREY).pack(pady=30)
             return
         contador = tk.Label(result_frame, 
-                           text=f" Se encontraron {len(matches)} libro(s)", 
-                           bg="white", font=("Helvetica", 11, "bold"))
+                            text=f" Se encontraron {len(matches)} libro(s)", 
+                            bg="white", font=("Helvetica", 11, "bold"))
         contador.pack(anchor="w", pady=(0, 15))
         for lib in matches:
             card = tk.Frame(result_frame, bg="#F5EEFE", relief="solid", 
-                           borderwidth=1, padx=15, pady=12)
+                            borderwidth=1, padx=15, pady=12)
             card.pack(fill="x", pady=8)
             info_frame = tk.Frame(card, bg="#F5EEFE")
             info_frame.pack(side="left", fill="both", expand=True)
             titulo_label = tk.Label(info_frame, text=lib["titulo"], 
-                                   font=("Helvetica", 12, "bold"), bg="#F5EEFE")
+                                    font=("Helvetica", 12, "bold"), bg="#F5EEFE")
             titulo_label.pack(anchor="w")
             tk.Label(info_frame, text=f"✍️ {lib['autor']} •  {lib['anio']}", 
-                    bg="#F5EEFE", fg=SUB_GREY).pack(anchor="w", pady=2)
+                     bg="#F5EEFE", fg=SUB_GREY).pack(anchor="w", pady=2)
             cat_frame = tk.Frame(info_frame, bg="#F5EEFE")
             cat_frame.pack(anchor="w", pady=4)
             categoria_color = {
-                "Matemáticas": "#E3F2FD", 
-                "Física": "#F3E5F5", 
-                "Programación": "#E8F5E8", 
-                "General": "#FFF3E0"}
+                    "Matemáticas": "#E3F2FD", 
+                    "Física": "#F3E5F5", 
+                    "Programación": "#E8F5E8", 
+                    "General": "#FFF3E0"}
             color = categoria_color.get(lib["genero"], "#F5F5F5")
             cat_label = tk.Label(cat_frame, text=f" {lib['genero']}", 
-                                bg=color, padx=8, pady=3, font=("Helvetica", 9))
+                                 bg=color, padx=8, pady=3, font=("Helvetica", 9))
             cat_label.pack(side="left", padx=5)
             disp_frame = tk.Frame(info_frame, bg="#F5EEFE")
             disp_frame.pack(anchor="w", pady=6)
@@ -575,11 +575,11 @@ def render_buscar(container, parent_win):
                 disp_text = "No disponible"
                 disp_color = "red"
             tk.Label(disp_frame, text=disp_text, bg="#F5EEFE", 
-                    fg=disp_color, font=("Helvetica", 9)).pack(side="left")
+                     fg=disp_color, font=("Helvetica", 9)).pack(side="left")
             btn_frame = tk.Frame(card, bg="#F5EEFE")
             btn_frame.pack(side="right", padx=10)
             tk.Button(btn_frame, text="Ver detalles", bg=BUTTON_COLOR, fg=BUTTON_FG,
-                     command=lambda L=lib: abrir_ficha_libro(L, parent_win)).pack()
+                      command=lambda L=lib: abrir_ficha_libro(L, parent_win)).pack()
 
 # ----------------- Apartados -----------------
 def render_apartados(container, parent_win):
@@ -603,31 +603,31 @@ def render_apartados(container, parent_win):
 def render_reportes_alumno(container, parent_win):
     for w in container.winfo_children():
         w.destroy()
-    
+
     tk.Label(container, text="Reportes", font=("Helvetica", 22, "bold"), bg="white").pack(pady=12, anchor="nw", padx=18)
-    
+
     btn_frame = tk.Frame(container, bg="white")
     btn_frame.pack(padx=18, pady=10, anchor="nw")
-    
+
     tk.Button(btn_frame, text="Crear Nuevo Reporte", bg=BUTTON_COLOR, fg="white",
-             font=("Helvetica", 11), command=lambda: abrir_formulario_reporte(parent_win)).pack()
-    
+              font=("Helvetica", 11), command=lambda: abrir_formulario_reporte(parent_win)).pack()
+
     tk.Frame(container, height=2, bg="#E0E0E0").pack(fill="x", padx=40, pady=15)
-    
+
     info_frame = tk.Frame(container, bg="white")
     info_frame.pack(fill="both", expand=True, padx=18, pady=10)
-    
+
     tk.Label(info_frame, text="Envía reportes al bibliotecario sobre:", bg="white",
              font=("Helvetica", 12, "bold")).pack(anchor="w", pady=(0, 10))
-    
+
     problemas = [
-        "• Preguntas o dudas sobre libros",
-        "• Errores en la información de libros", 
-        "• Problemas al apartar libros",
-        "• Fallas en el sistema",
-        "• Sugerencias o comentarios"
-    ]
-    
+            "• Preguntas o dudas sobre libros",
+            "• Errores en la información de libros", 
+            "• Problemas al apartar libros",
+            "• Fallas en el sistema",
+            "• Sugerencias o comentarios"
+            ]
+
     for prob in problemas:
         tk.Label(info_frame, text=prob, bg="white", fg=SUB_GREY).pack(anchor="w", pady=2)
 
@@ -637,86 +637,86 @@ def abrir_formulario_reporte(parent_win):
     top.geometry("520x600")  # Más alto para que quepa todo
     top.configure(bg="white")
     top.transient(parent_win)
-    
+
     # Frame principal
     main_frame = tk.Frame(top, bg="white")
     main_frame.pack(fill="both", expand=True, padx=20, pady=15)
-    
+
     tk.Label(main_frame, text="Nuevo Reporte", 
              font=("Helvetica", 16, "bold"), bg="white").pack(pady=10)
-    
+
     # Verificar sesión
     boleta = CURRENT_USER["boleta"]
     if not boleta:
         tk.Label(main_frame, text="Debes iniciar sesión primero", 
-                bg="white", fg="red").pack(pady=20)
+                 bg="white", fg="red").pack(pady=20)
         tk.Button(main_frame, text="Cerrar", command=top.destroy).pack(pady=10)
         return
-    
+
     # Boleta
     tk.Label(main_frame, text=f"Boleta: {boleta}", 
-            bg="white", font=("Helvetica", 11)).pack(pady=5)
-    
+             bg="white", font=("Helvetica", 11)).pack(pady=5)
+
     # Separador
     tk.Frame(main_frame, height=2, bg="#E0E0E0").pack(fill="x", pady=10)
-    
+
     # Tipo de reporte
     tk.Label(main_frame, text="Tipo de Reporte:", 
-            bg="white", font=("Helvetica", 11)).pack(anchor="w", pady=5)
-    
+             bg="white", font=("Helvetica", 11)).pack(anchor="w", pady=5)
+
     tipos = ["Preguntas o dudas", "Errores en libros", 
              "Problemas al apartar", "Bug o falla del programa", "Otro"]
-    
+
     tipo_var = tk.StringVar(value=tipos[0])
-    
+
     # Frame para opciones
     tipo_frame = tk.Frame(main_frame, bg="white")
     tipo_frame.pack(fill="x", pady=5)
-    
+
     for i, tipo in enumerate(tipos):
         rb = tk.Radiobutton(tipo_frame, text=tipo, 
-                           variable=tipo_var, value=tipo, 
-                           bg="white", font=("Helvetica", 10))
+                            variable=tipo_var, value=tipo, 
+                            bg="white", font=("Helvetica", 10))
         rb.grid(row=i, column=0, sticky="w", padx=10, pady=3)
-    
+
     # Separador
     tk.Frame(main_frame, height=2, bg="#E0E0E0").pack(fill="x", pady=15)
-    
+
     # Descripción
     tk.Label(main_frame, text="Descripcion:", 
-            bg="white", font=("Helvetica", 11)).pack(anchor="w", pady=5)
-    
+             bg="white", font=("Helvetica", 11)).pack(anchor="w", pady=5)
+
     # Área de texto (más pequeña para que quepa)
     desc_frame = tk.Frame(main_frame, bg="#E0E0E0", padx=1, pady=1)
     desc_frame.pack(fill="x", pady=5)
-    
+
     desc_text = tk.Text(desc_frame, height=5, wrap="word")  # Más pequeña: height=5
     desc_text.pack(padx=1, pady=1, fill="both", expand=True)
-    
+
     # Botones (en la parte baja, siempre visibles)
     btn_frame = tk.Frame(main_frame, bg="white")
     btn_frame.pack(side="bottom", fill="x", pady=20)
-    
+
     def enviar():
         tipo = tipo_var.get()
         desc = desc_text.get("1.0", "end").strip()
-        
+
         if not desc:
             messagebox.showerror("Error", "Debes describir el problema.")
             return
-        
+
         enviar_reporte_estudiante(boleta, tipo, desc)
         messagebox.showinfo("Exito", "Reporte enviado.")
         top.destroy()
-    
+
     tk.Button(btn_frame, text="Enviar Reporte", 
-             bg=BUTTON_COLOR, fg="white",
-             font=("Helvetica", 11),
-             command=enviar, width=15).pack(side="left", padx=10)
-    
+              bg=BUTTON_COLOR, fg="white",
+              font=("Helvetica", 11),
+              command=enviar, width=15).pack(side="left", padx=10)
+
     tk.Button(btn_frame, text="Cancelar", 
-             bg="#EEEEEE",
-             command=top.destroy, width=10).pack(side="left", padx=10)
+              bg="#EEEEEE",
+              command=top.destroy, width=10).pack(side="left", padx=10)
 
 def abrir_ficha_libro(libro, caller_win):
     top = Toplevel(root)
@@ -724,7 +724,7 @@ def abrir_ficha_libro(libro, caller_win):
     top.geometry("720x560")
     top.configure(bg="white")
     top.transient(caller_win)
-    
+
     tk.Label(top, text=libro["titulo"], font=("Helvetica", 18, "bold"), bg="white", fg=TITLE_COLOR_BOOK).pack(pady=8)
     tk.Frame(top, height=2, bg="#DDDDDD").pack(fill="x", padx=40, pady=10)
     tk.Label(top, text=f"Autor: {libro['autor']}  •  Año: {libro['anio']}  •  Materia: {libro['genero']}", bg="white").pack(pady=4)
@@ -757,7 +757,7 @@ def abrir_ficha_libro(libro, caller_win):
         registrar_log("Estudiante", CURRENT_USER["boleta"], "Apartado de libro", f"Libro: {libro['titulo']}")
         mostrar_comprobante(libro, CURRENT_USER["boleta"])
         top.destroy()
-    
+
     tk.Button(top, text="Apartar libro", bg=BUTTON_COLOR, fg=BUTTON_FG, width=18, command=apartar_action).pack(pady=6)
     tk.Button(top, text="Cerrar", command=top.destroy).pack(pady=6)
 
@@ -842,7 +842,7 @@ def render_admin_buscar(container, parent_win):
     e.pack(side="left", padx=8)
     result = tk.Frame(container, bg="white")
     result.pack(fill="both", expand=True, padx=18, pady=8)
-    
+
     def do_search():
         q = e.get().strip().lower()
         for w in result.winfo_children():
@@ -856,7 +856,7 @@ def render_admin_buscar(container, parent_win):
             row.pack(fill="x", pady=6)
             tk.Label(row, text=lib["titulo"], bg="#F5EEFE", font=("Helvetica",12,"bold")).pack(side="left", padx=8)
             tk.Button(row, text="Editar", bg=BUTTON_COLOR, fg=BUTTON_FG, command=lambda L=lib: admin_editar_libro(L, parent_win)).pack(side="right", padx=8)
-    
+
     tk.Button(frame, text="Buscar", bg=BUTTON_COLOR, fg=BUTTON_FG, command=do_search).pack(side="left", padx=6)
 
 def render_admin_reportes(container, parent_win):
@@ -873,7 +873,7 @@ def render_admin_reportes(container, parent_win):
     menu.pack(padx=18, pady=6, anchor="nw")
     details_frame = tk.Frame(container, bg="white")
     details_frame.pack(fill="x", padx=18, pady=8)
-    
+
     def mostrar_info():
         for w in details_frame.winfo_children():
             w.destroy()
@@ -891,7 +891,7 @@ def render_admin_reportes(container, parent_win):
         tk.Label(details_frame, text="Comentarios (opcional):", bg="white").pack(anchor="w", pady=(8,0))
         tx = tk.Text(details_frame, height=4, width=60)
         tx.pack(anchor="w")
-        
+
         def guardar_rep():
             rep = {"boleta":boleta,"alumno_nombre":nombre,"titulos":titulos,
                    "fecha_prestamo":e_prestamo.get().strip(),"fecha_devolucion":e_devol.get().strip(),
@@ -899,9 +899,9 @@ def render_admin_reportes(container, parent_win):
             add_report(rep)
             registrar_log("Admin", "admin", "Creación de reporte", f"Para boleta: {boleta}")
             messagebox.showinfo("Guardado","Reporte guardado.")
-        
+
         tk.Button(details_frame, text="Guardar reporte", bg=BUTTON_COLOR, fg=BUTTON_FG, command=guardar_rep).pack(pady=8)
-    
+
     tk.Button(container, text="Cargar alumno", bg=BUTTON_COLOR, fg=BUTTON_FG, command=mostrar_info).pack(pady=6, padx=18, anchor="nw")
 
 def render_admin_inventario(container, parent_win):
@@ -932,12 +932,12 @@ def render_admin_inventario(container, parent_win):
     img_var = tk.StringVar()
     e_img = tk.Entry(form, textvariable=img_var, width=36)
     e_img.grid(row=6, column=1, sticky="w")
-    
+
     def browse():
         p = filedialog.askopenfilename(title="Seleccionar imagen", filetypes=[("Imagenes","*.png;*.jpg;*.jpeg;*.gif;*.bmp")])
         if p:
             img_var.set(p)
-    
+
     tk.Button(form, text="Seleccionar imagen", command=browse).grid(row=6, column=2, padx=6)
 
     def agregar_nuevo():
@@ -958,7 +958,7 @@ def render_admin_inventario(container, parent_win):
         e_r.delete("1.0","end")
         img_var.set("")
         e_c.delete(0,"end")
-    
+
     tk.Button(form, text="Agregar libro", bg=BUTTON_COLOR, fg=BUTTON_FG, command=agregar_nuevo).grid(row=7, column=1, pady=8)
 
     tk.Label(container, text="Inventario actual:", bg="white", font=("Helvetica",12,"bold")).pack(pady=8, anchor="nw", padx=18)
@@ -977,7 +977,7 @@ def render_admin_inventario(container, parent_win):
         e_num.insert(0, str(bk["copies"]))
         e_num.grid(row=i, column=5)
         tk.Label(inv, text="SI" if bk["disponible"] else "NO", bg="white").grid(row=i, column=6)
-        
+
         def make_edit(idx, entry):
             def save():
                 try:
@@ -989,7 +989,7 @@ def render_admin_inventario(container, parent_win):
                 except:
                     messagebox.showerror("Error","Ejemplares debe ser número entero.")
             return save
-        
+
         tk.Button(inv, text="Guardar", command=make_edit(i-1, e_num)).grid(row=i, column=7)
 
 def admin_editar_libro(libro, parent_win):
@@ -1028,12 +1028,12 @@ def admin_editar_libro(libro, parent_win):
     img_var = tk.StringVar(value=libro.get("imagen_path",""))
     eimg = tk.Entry(frm, textvariable=img_var, width=36)
     eimg.grid(row=6,column=1, sticky="w")
-    
+
     def browse_img():
         p = filedialog.askopenfilename(title="Selecciona imagen", filetypes=[("Imagenes","*.png;*.jpg;*.jpeg;*.gif;*.bmp")])
         if p:
             img_var.set(p)
-    
+
     tk.Button(frm, text="Seleccionar imagen", command=browse_img).grid(row=6,column=2,padx=6)
     var_actual = tk.IntVar(value=1 if libro.get("actualizado",True) else 0)
     tk.Checkbutton(frm, text="Actualizado", variable=var_actual).grid(row=7,column=1, sticky="w")
